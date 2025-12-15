@@ -1,0 +1,461 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>FAQ - Groww FitZone</title>
+    <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/remixicon@3.5.0/fonts/remixicon.css" rel="stylesheet">
+    <link rel="stylesheet" href="css/style.css">
+    <style>
+        .page-hero {
+            background-image: url('assets/class-2.png');
+        }
+
+        /* FAQ Hero Text */
+        .faq-hero-title {
+            font-size: 3rem;
+            margin-bottom: 0;
+            color: #ffffff;
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.5);
+        }
+
+        .faq-hero-title span {
+            color: #ff6a3d;
+        }
+
+        .faq-badge {
+            display: inline-block;
+            background: var(--primary-color);
+            color: #fff;
+            padding: 0.25rem 0.75rem;
+            border-radius: 4px;
+            font-size: 0.85rem;
+            margin-bottom: 0.5rem;
+        }
+
+        /* FAQ Categories */
+        .faq-category {
+            margin-bottom: 3rem;
+        }
+
+        .faq-category-title {
+            font-size: 1.25rem;
+            color: var(--primary-color);
+            margin-bottom: 1.5rem;
+            padding-bottom: 0.5rem;
+            border-bottom: 2px solid var(--primary-color);
+            display: inline-block;
+        }
+
+        /* FAQ Accordion */
+        .faq__item {
+            background: var(--container-color);
+            border-radius: var(--radius);
+            margin-bottom: 1rem;
+            overflow: hidden;
+        }
+
+        .faq__header {
+            padding: 1.25rem 1.5rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            cursor: pointer;
+            transition: 0.3s;
+        }
+
+        .faq__header:hover {
+            background: rgba(255, 106, 61, 0.05);
+        }
+
+        .faq__header h4 {
+            font-size: 1rem;
+            margin: 0;
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+        }
+
+        .faq__header h4 i {
+            color: var(--primary-color);
+            font-size: 1.25rem;
+        }
+
+        .faq__header>i {
+            transition: 0.3s;
+            color: var(--primary-color);
+        }
+
+        .faq__item.active .faq__header>i {
+            transform: rotate(180deg);
+        }
+
+        .faq__content {
+            padding: 0 1.5rem;
+            max-height: 0;
+            overflow: hidden;
+            transition: 0.3s ease;
+        }
+
+        .faq__item.active .faq__content {
+            max-height: 200px;
+            padding: 0 1.5rem 1.25rem;
+        }
+
+        .faq__content p {
+            color: var(--text-color);
+            line-height: 1.7;
+        }
+
+        /* CTA Section */
+        .cta-box {
+            background: linear-gradient(135deg, var(--primary-color), #ff8c5a);
+            padding: 3rem;
+            border-radius: var(--radius);
+            text-align: center;
+            color: #fff;
+        }
+
+        .cta-box h3 {
+            font-size: 1.5rem;
+            margin-bottom: 0.5rem;
+        }
+
+        .cta-box p {
+            margin-bottom: 1.5rem;
+            opacity: 0.9;
+        }
+
+        .cta-box .btn {
+            background: #fff;
+            color: var(--primary-color);
+        }
+
+        .cta-box .btn:hover {
+            background: #0a0a0a;
+            color: #fff;
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- Header -->
+    <header class="header" id="header">
+        <nav class="nav container">
+            <a href="index.html" class="nav__logo"><i class="ri-fire-fill"></i> Groww <span>FitZone</span></a>
+            <div class="nav__menu" id="nav-menu">
+                <ul class="nav__list">
+                    <li class="nav__item"><a href="index.html" class="nav__link">Home</a></li>
+                    <li class="nav__item"><a href="about.html" class="nav__link">About Us</a></li>
+                    <li class="nav__item"><a href="pricing.html" class="nav__link">Pricing</a></li>
+                    <li class="nav__item"><a href="classes.html" class="nav__link">Classes</a></li>
+                    <li class="nav__item"><a href="blog.html" class="nav__link">Blog</a></li>
+                    <li class="nav__item"><a href="faq.html" class="nav__link active-link">FAQ</a></li>
+                    <li class="nav__item"><a href="contact.html" class="nav__link">Contact Us</a></li>
+                </ul>
+                <div class="nav__close" id="nav-close"><i class="ri-close-line"></i></div>
+            </div>
+            <div class="nav__btns">
+                <i class="ri-moon-line change-theme" id="theme-button"></i>
+                <a href="login.html" class="btn">Login</a>
+                <div class="nav__toggle" id="nav-toggle"><i class="ri-menu-line"></i></div>
+            </div>
+        </nav>
+    </header>
+
+    <main class="main">
+        <!-- Page Hero -->
+        <section class="page-hero">
+            <div class="container">
+                <p style="color: #fff; margin-bottom: 0.5rem;">Hi This Is Groww FitZone</p>
+                <h1 class="faq-hero-title">FAQ <span>&</span><br>QUESTIONS</h1>
+                <span class="faq-badge">MY COURSES</span>
+            </div>
+        </section>
+
+        <!-- FAQ Section -->
+        <section class="section">
+            <div class="container">
+                <div class="grid" style="grid-template-columns: repeat(auto-fit, minmax(500px, 1fr)); gap: 3rem;">
+                    <!-- Left Column -->
+                    <div>
+                        <!-- Membership -->
+                        <div class="faq-category" data-aos="fade-up">
+                            <h3 class="faq-category-title"><i class="ri-vip-crown-line"></i> Membership</h3>
+
+                            <div class="faq__item glass-effect">
+                                <div class="faq__header" onclick="toggleFaq(this)">
+                                    <h4><i class="ri-question-line"></i> How do I sign up for a membership?</h4>
+                                    <i class="ri-arrow-down-s-line"></i>
+                                </div>
+                                <div class="faq__content">
+                                    <p>You can sign up online through our website by clicking "Join Now" or visit our
+                                        gym in person. Our staff will guide you through the registration process and
+                                        help you choose the best plan for your needs.</p>
+                                </div>
+                            </div>
+
+                            <div class="faq__item glass-effect">
+                                <div class="faq__header" onclick="toggleFaq(this)">
+                                    <h4><i class="ri-question-line"></i> Can I cancel my membership anytime?</h4>
+                                    <i class="ri-arrow-down-s-line"></i>
+                                </div>
+                                <div class="faq__content">
+                                    <p>Yes, you can cancel your membership with 30 days notice. Monthly memberships
+                                        offer more flexibility, while annual memberships may have specific terms.</p>
+                                </div>
+                            </div>
+
+                            <div class="faq__item glass-effect">
+                                <div class="faq__header" onclick="toggleFaq(this)">
+                                    <h4><i class="ri-question-line"></i> Do you offer free trial sessions?</h4>
+                                    <i class="ri-arrow-down-s-line"></i>
+                                </div>
+                                <div class="faq__content">
+                                    <p>Yes! We offer a complimentary 3-day trial pass for new members. This allows you
+                                        to experience our facilities and classes before committing to a membership.</p>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Classes -->
+                        <div class="faq-category" data-aos="fade-up">
+                            <h3 class="faq-category-title"><i class="ri-run-line"></i> Classes</h3>
+
+                            <div class="faq__item">
+                                <div class="faq__header" onclick="toggleFaq(this)">
+                                    <h4><i class="ri-question-line"></i> How do I book a class?</h4>
+                                    <i class="ri-arrow-down-s-line"></i>
+                                </div>
+                                <div class="faq__content">
+                                    <p>You can book classes through our mobile app, website, or at the front desk.
+                                        Premium and VIP members get priority booking access.</p>
+                                </div>
+                            </div>
+
+                            <div class="faq__item">
+                                <div class="faq__header" onclick="toggleFaq(this)">
+                                    <h4><i class="ri-question-line"></i> What should I bring to my first class?</h4>
+                                    <i class="ri-arrow-down-s-line"></i>
+                                </div>
+                                <div class="faq__content">
+                                    <p>Bring comfortable workout clothes, athletic shoes, a water bottle, and a towel.
+                                        We provide mats and equipment for all classes.</p>
+                                </div>
+                            </div>
+
+                            <div class="faq__item">
+                                <div class="faq__header" onclick="toggleFaq(this)">
+                                    <h4><i class="ri-question-line"></i> Are classes suitable for beginners?</h4>
+                                    <i class="ri-arrow-down-s-line"></i>
+                                </div>
+                                <div class="faq__content">
+                                    <p>Absolutely! We offer beginner-friendly classes and our trainers provide
+                                        modifications for all fitness levels. Don't hesitate to inform the instructor if
+                                        it's your first time.</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Right Column -->
+                    <div>
+                        <!-- Facilities -->
+                        <div class="faq-category" data-aos="fade-up">
+                            <h3 class="faq-category-title"><i class="ri-building-line"></i> Facilities</h3>
+
+                            <div class="faq__item">
+                                <div class="faq__header" onclick="toggleFaq(this)">
+                                    <h4><i class="ri-question-line"></i> What are your operating hours?</h4>
+                                    <i class="ri-arrow-down-s-line"></i>
+                                </div>
+                                <div class="faq__content">
+                                    <p>We're open Monday-Friday: 5AM-11PM, and Saturday-Sunday: 6AM-10PM. Premium and
+                                        VIP members enjoy 24/7 access with keycard entry.</p>
+                                </div>
+                            </div>
+
+                            <div class="faq__item">
+                                <div class="faq__header" onclick="toggleFaq(this)">
+                                    <h4><i class="ri-question-line"></i> Do you have parking facilities?</h4>
+                                    <i class="ri-arrow-down-s-line"></i>
+                                </div>
+                                <div class="faq__content">
+                                    <p>Yes, we offer free parking for all members. There are 100+ parking spots
+                                        available on a first-come, first-served basis.</p>
+                                </div>
+                            </div>
+
+                            <div class="faq__item">
+                                <div class="faq__header" onclick="toggleFaq(this)">
+                                    <h4><i class="ri-question-line"></i> Are lockers and showers available?</h4>
+                                    <i class="ri-arrow-down-s-line"></i>
+                                </div>
+                                <div class="faq__content">
+                                    <p>Yes, we provide complimentary lockers and modern shower facilities with
+                                        toiletries. Bring your own lock or rent one from us.</p>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Payment -->
+                        <div class="faq-category" data-aos="fade-up">
+                            <h3 class="faq-category-title"><i class="ri-bank-card-line"></i> Payment</h3>
+
+                            <div class="faq__item">
+                                <div class="faq__header" onclick="toggleFaq(this)">
+                                    <h4><i class="ri-question-line"></i> What payment methods do you accept?</h4>
+                                    <i class="ri-arrow-down-s-line"></i>
+                                </div>
+                                <div class="faq__content">
+                                    <p>We accept cash, credit/debit cards, UPI, net banking, and digital wallets.
+                                        Membership fees can also be set up for auto-payment.</p>
+                                </div>
+                            </div>
+
+                            <div class="faq__item">
+                                <div class="faq__header" onclick="toggleFaq(this)">
+                                    <h4><i class="ri-question-line"></i> Is there a joining fee?</h4>
+                                    <i class="ri-arrow-down-s-line"></i>
+                                </div>
+                                <div class="faq__content">
+                                    <p>Yes, there's a one-time joining fee of ₹500. However, we often run promotions
+                                        where this fee is waived. Check our website for current offers!</p>
+                                </div>
+                            </div>
+
+                            <div class="faq__item">
+                                <div class="faq__header" onclick="toggleFaq(this)">
+                                    <h4><i class="ri-question-line"></i> Do you offer student discounts?</h4>
+                                    <i class="ri-arrow-down-s-line"></i>
+                                </div>
+                                <div class="faq__content">
+                                    <p>Yes! Students with valid ID receive 15% off all membership plans. We also offer
+                                        corporate discounts for company groups.</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Common Questions Section -->
+        <section class="section" style="background-color: var(--container-color);">
+            <div class="container" style="text-align: center;">
+                <span class="section__subtitle">COMMON QUESTIONS</span>
+                <h2 class="section__title">EVERYTHING YOU<br>NEED TO KNOW</h2>
+            </div>
+        </section>
+
+        <!-- CTA Section -->
+        <section class="section">
+            <div class="container">
+                <div class="cta-box" data-aos="zoom-in">
+                    <h3>NEED HELP?</h3>
+                    <p>Can't find the answer you're looking for? Our friendly team is here to help!</p>
+                    <a href="contact.html" class="btn">CONTACT US</a>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- Newsletter Section -->
+    <section class="newsletter">
+        <div class="container newsletter__container">
+            <div class="newsletter__data">
+                <h2 class="newsletter__title">STAY UPDATED!</h2>
+                <p class="newsletter__desc">Subscribe to our newsletter for fitness tips, offers & updates</p>
+            </div>
+            <form class="newsletter__form">
+                <input type="email" placeholder="Enter your email" class="newsletter__input">
+                <button type="submit" class="btn newsletter__btn">Subscribe <i class="ri-send-plane-fill"></i></button>
+            </form>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container footer__container grid">
+            <div class="footer__brand">
+                <a href="#" class="footer__logo"><i class="ri-fire-fill"></i> Groww <span>FitZone</span></a>
+                <p class="footer__description">Transform your body and mind with our expert guidance. Join our fitness
+                    community today!</p>
+                <div class="footer__contact">
+                    <div><i class="ri-phone-fill"></i> +91 98765 43210</div>
+                    <div><i class="ri-mail-fill"></i> info@growwfitzone.com</div>
+                    <div><i class="ri-map-pin-fill"></i> 123 Fitness Street, India</div>
+                </div>
+            </div>
+            <div class="footer__links-group">
+                <h3 class="footer__title">QUICK LINKS</h3>
+                <ul class="footer__links">
+                    <li><a href="index.html"><i class="ri-arrow-right-s-line"></i> Home</a></li>
+                    <li><a href="about.html"><i class="ri-arrow-right-s-line"></i> About Us</a></li>
+                    <li><a href="classes.html"><i class="ri-arrow-right-s-line"></i> Classes</a></li>
+                    <li><a href="pricing.html"><i class="ri-arrow-right-s-line"></i> Pricing</a></li>
+                    <li><a href="blog.html"><i class="ri-arrow-right-s-line"></i> Blog</a></li>
+                </ul>
+            </div>
+            <div class="footer__links-group">
+                <h3 class="footer__title">SUPPORT</h3>
+                <ul class="footer__links">
+                    <li><a href="faq.html"><i class="ri-arrow-right-s-line"></i> FAQ</a></li>
+                    <li><a href="contact.html"><i class="ri-arrow-right-s-line"></i> Contact Us</a></li>
+                    <li><a href="#"><i class="ri-arrow-right-s-line"></i> Register</a></li>
+                    <li><a href="#"><i class="ri-arrow-right-s-line"></i> Login</a></li>
+                </ul>
+            </div>
+            <div class="footer__hours">
+                <h3 class="footer__title">OPENING HOURS</h3>
+                <ul class="footer__links">
+                    <li class="hours__item"><span>Monday - Friday:</span> <strong>6AM - 10PM</strong></li>
+                    <li class="hours__item"><span>Saturday:</span> <strong>7AM - 9PM</strong></li>
+                    <li class="hours__item"><span>Sunday:</span> <strong>8AM - 6PM</strong></li>
+                </ul>
+                <h3 class="footer__title" style="margin-top: 1.5rem;">FOLLOW US</h3>
+                <div class="footer__social">
+                    <a href="#"><i class="ri-facebook-fill"></i></a>
+                    <a href="#"><i class="ri-instagram-fill"></i></a>
+                    <a href="#"><i class="ri-twitter-fill"></i></a>
+                    <a href="#"><i class="ri-youtube-fill"></i></a>
+                </div>
+            </div>
+        </div>
+        <div class="footer__copy">
+            <span>© 2025 Groww FitZone. All Rights Reserved. Made with <i class="ri-heart-fill"
+                    style="color: var(--primary-color);"></i> in India</span>
+            <div class="footer__copy-links">
+                <a href="#">Privacy Policy</a>
+                <a href="#">Terms & Conditions</a>
+                <a href="#">Sitemap</a>
+            </div>
+        </div>
+    </footer>
+
+    <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+    <script src="js/main.js"></script>
+    <script>
+        // FAQ Accordion
+        function toggleFaq(header) {
+            const faqItem = header.parentElement;
+            const isActive = faqItem.classList.contains('active');
+
+            // Close all items
+            document.querySelectorAll('.faq__item').forEach(item => {
+                item.classList.remove('active');
+            });
+
+            // Open clicked item if it wasn't active
+            if (!isActive) {
+                faqItem.classList.add('active');
+            }
+        }
+    </script>
+</body>
+
+</html>

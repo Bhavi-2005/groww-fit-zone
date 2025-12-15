@@ -1,0 +1,758 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Classes - Groww FitZone</title>
+    <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/remixicon@3.5.0/fonts/remixicon.css" rel="stylesheet">
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/creative.css">
+    <style>
+        .page-hero {
+            background-image: url('assets/class-1.png');
+        }
+
+        /* Sidebar */
+        .sidebar {
+            background: var(--container-color);
+            padding: 1.5rem;
+            border-radius: var(--radius);
+            margin-bottom: 2rem;
+        }
+
+        .sidebar__title {
+            font-size: 1.1rem;
+            margin-bottom: 1rem;
+            padding-bottom: 0.5rem;
+            border-bottom: 2px solid var(--primary-color);
+        }
+
+        .category-item {
+            display: flex;
+            justify-content: space-between;
+            padding: 0.75rem 0;
+            border-bottom: 1px solid var(--border-color);
+            cursor: pointer;
+            transition: 0.3s;
+        }
+
+        .category-item:hover {
+            color: var(--primary-color);
+        }
+
+        .category-count {
+            background: var(--primary-color);
+            color: #fff;
+            padding: 0.1rem 0.5rem;
+            border-radius: 4px;
+            font-size: 0.8rem;
+        }
+
+        /* Post Item */
+        .post-item {
+            display: flex;
+            gap: 1rem;
+            padding: 1rem 0;
+            border-bottom: 1px solid var(--border-color);
+        }
+
+        .post-item:last-child {
+            border-bottom: none;
+        }
+
+        .post-thumb {
+            width: 80px;
+            height: 60px;
+            object-fit: cover;
+            border-radius: 6px;
+        }
+
+        .post-title {
+            font-size: 0.9rem;
+            font-weight: 600;
+            margin-bottom: 0.25rem;
+            line-height: 1.3;
+        }
+
+        .post-meta {
+            font-size: 0.8rem;
+            color: var(--text-color);
+        }
+
+        /* Trainer Card */
+        .trainer-profile {
+            background: var(--container-color);
+            border-radius: var(--radius);
+            padding: 2rem;
+        }
+
+        .trainer-stats {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 1rem;
+            margin: 1.5rem 0;
+            text-align: center;
+        }
+
+        .trainer-stat {
+            background: rgba(255, 106, 61, 0.1);
+            padding: 1rem;
+            border-radius: var(--radius);
+        }
+
+        .trainer-stat span {
+            display: block;
+            color: var(--text-color);
+            font-size: 0.8rem;
+            text-transform: uppercase;
+        }
+
+        .trainer-stat strong {
+            color: var(--primary-color);
+            font-size: 1.25rem;
+        }
+
+        /* Why Choose Card */
+        .advantage-card {
+            background: var(--container-color);
+            padding: 2rem;
+            border-radius: var(--radius);
+            text-align: center;
+        }
+
+        .advantage-card i {
+            font-size: 3rem;
+            color: var(--primary-color);
+            margin-bottom: 1rem;
+        }
+
+        /* Transformation Card */
+        .transform-card {
+            background: var(--container-color);
+            border-radius: var(--radius);
+            overflow: hidden;
+        }
+
+        .transform-card img {
+            width: 100%;
+            height: 200px;
+            object-fit: cover;
+        }
+
+        .transform-content {
+            padding: 1.5rem;
+        }
+
+        .transform-badge {
+            background: var(--primary-color);
+            color: #fff;
+            padding: 0.25rem 0.75rem;
+            border-radius: 20px;
+            font-size: 0.8rem;
+            display: inline-block;
+            margin-bottom: 0.5rem;
+        }
+
+        /* Schedule Table */
+        .schedule-table {
+            width: 100%;
+            border-collapse: collapse;
+            background: var(--container-color);
+            border-radius: var(--radius);
+            overflow: hidden;
+        }
+
+        .schedule-table th,
+        .schedule-table td {
+            padding: 1rem;
+            text-align: center;
+            border: 1px solid var(--border-color);
+        }
+
+        .schedule-table th {
+            background: var(--primary-color);
+            color: #fff;
+            font-weight: 600;
+        }
+
+        .schedule-table td:first-child {
+            background: rgba(255, 106, 61, 0.1);
+            font-weight: 600;
+            text-align: left;
+            min-width: 120px;
+        }
+
+        .schedule-cell {
+            padding: 0.5rem;
+        }
+
+        .schedule-class {
+            color: var(--primary-color);
+            font-weight: 600;
+            font-size: 0.85rem;
+        }
+
+        .schedule-trainer {
+            font-size: 0.75rem;
+            color: var(--text-color);
+        }
+
+        /* Filter Tabs */
+        .filter-tabs {
+            display: flex;
+            gap: 1rem;
+            justify-content: center;
+            margin-bottom: 2rem;
+            flex-wrap: wrap;
+        }
+
+        .filter-tab {
+            padding: 0.5rem 1.5rem;
+            border: 1px solid var(--border-color);
+            border-radius: 20px;
+            cursor: pointer;
+            transition: 0.3s;
+        }
+
+        .filter-tab:hover,
+        .filter-tab.active {
+            background: var(--primary-color);
+            border-color: var(--primary-color);
+            color: #fff;
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- Header -->
+    <header class="header" id="header">
+        <nav class="nav container">
+            <a href="index.html" class="nav__logo"><i class="ri-fire-fill"></i> Groww <span>FitZone</span></a>
+            <div class="nav__menu" id="nav-menu">
+                <ul class="nav__list">
+                    <li class="nav__item"><a href="index.html" class="nav__link">Home</a></li>
+                    <li class="nav__item"><a href="about.html" class="nav__link">About Us</a></li>
+                    <li class="nav__item"><a href="pricing.html" class="nav__link">Pricing</a></li>
+                    <li class="nav__item"><a href="classes.html" class="nav__link active-link">Classes</a></li>
+                    <li class="nav__item"><a href="blog.html" class="nav__link">Blog</a></li>
+                    <li class="nav__item"><a href="faq.html" class="nav__link">FAQ</a></li>
+                    <li class="nav__item"><a href="contact.html" class="nav__link">Contact Us</a></li>
+                </ul>
+                <div class="nav__close" id="nav-close"><i class="ri-close-line"></i></div>
+            </div>
+            <div class="nav__btns">
+                <i class="ri-moon-line change-theme" id="theme-button"></i>
+                <a href="login.html" class="btn">Login</a>
+                <div class="nav__toggle" id="nav-toggle"><i class="ri-menu-line"></i></div>
+            </div>
+        </nav>
+    </header>
+
+    <main class="main">
+        <!-- Page Hero -->
+        <section class="page-hero">
+            <div class="container">
+                <h1 class="section__title" style="margin-bottom: 0;">FITNESS CLASSES</h1>
+                <div class="breadcrumb">
+                    <a href="index.html">Home</a> / <span>Classes</span>
+                </div>
+            </div>
+        </section>
+
+        <!-- Body Building Section -->
+        <section class="section">
+            <div class="container">
+                <div class="grid" style="grid-template-columns: 2fr 1fr; gap: 3rem;">
+                    <!-- Main Content -->
+                    <div>
+                        <!-- Body Building -->
+                        <div style="margin-bottom: 3rem;">
+                            <div class="hover-glitch-img"
+                                style="position: relative; overflow: hidden; border-radius: var(--radius); margin-bottom: 1.5rem;">
+                                <img src="assets/class-1.png" alt="Body Building"
+                                    style="width: 100%; height: 400px; object-fit: cover;">
+                            </div>
+                            <span style="color: var(--primary-color); font-weight: 600;">Start Your Journey</span>
+                            <h2 style="font-size: 2rem; margin: 0.5rem 0 1rem;">BODY BUILDING</h2>
+                            <p style="color: var(--text-color); line-height: 1.8; margin-bottom: 1.5rem;">
+                                Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor
+                                incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud
+                                exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat. Duis aute irure
+                                dolor in reprehenderit in voluptate velit esse cillum dolore eu fugiat nulla pariatur
+                                officia deserunt mollit sculpa.
+                            </p>
+                            <a href="#" class="btn">Start Body Building</a>
+                        </div>
+
+                        <!-- Trainer Section -->
+                        <div style="margin-bottom: 3rem;">
+                            <span style="color: var(--primary-color); font-weight: 600;">TRAINER</span>
+                            <p style="color: var(--text-color); line-height: 1.8; margin: 1rem 0;">
+                                Dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore
+                                et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco
+                                laboris nisi ut aliquip ex ea commodo consequat. Duis aute irure dolor in reprehenderit
+                                in voluptate velit esse cillum dolore eu fugiat nulla pariatur officia deserunt mollit.
+                            </p>
+
+                            <h3 style="margin: 2rem 0 1rem;">Meet Our Trainers</h3>
+
+                            <div class="trainer-profile" data-aos="fade-up">
+                                <div
+                                    style="display: grid; grid-template-columns: auto 1fr; gap: 2rem; align-items: start;">
+                                    <img src="assets/class-2.png" alt="Athart Rachel"
+                                        style="width: 200px; height: 250px; object-fit: cover; border-radius: var(--radius);">
+                                    <div>
+                                        <h3 style="margin-bottom: 0.25rem;">Athart Rachel</h3>
+                                        <span style="color: var(--primary-color); font-weight: 600;">GYM TRAINER</span>
+                                        <p style="color: var(--text-color); margin: 1rem 0; line-height: 1.7;">
+                                            Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod
+                                            tempor incididunt ut labore et dolore magna aliqua viverra maecenas lacus
+                                            vel facilisis.
+                                        </p>
+
+                                        <div class="trainer-stats">
+                                            <div class="trainer-stat">
+                                                <span>Age</span>
+                                                <strong>35</strong>
+                                            </div>
+                                            <div class="trainer-stat">
+                                                <span>Weight</span>
+                                                <strong>148lbs</strong>
+                                            </div>
+                                            <div class="trainer-stat">
+                                                <span>Height</span>
+                                                <strong>10' 2"</strong>
+                                            </div>
+                                            <div class="trainer-stat">
+                                                <span>Occupation</span>
+                                                <strong>Co-founder</strong>
+                                            </div>
+                                        </div>
+
+                                        <p style="color: var(--text-color); line-height: 1.7; margin-bottom: 1.5rem;">
+                                            Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod
+                                            tempor incididunt ut labore et dolore magna aliqua viverra maecenas lacus
+                                            vel facilisis.
+                                        </p>
+
+                                        <a href="#" class="btn">Book Session with Trainer</a>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Sidebar -->
+                    <div>
+                        <!-- Categories -->
+                        <div class="sidebar glass-effect">
+                            <h3 class="sidebar__title">CATEGORIES</h3>
+                            <div class="category-item"><span>Yoga</span> <span class="category-count">12</span></div>
+                            <div class="category-item"><span>Running</span> <span class="category-count">32</span></div>
+                            <div class="category-item"><span>Weightloss</span> <span class="category-count">86</span>
+                            </div>
+                            <div class="category-item"><span>Cardio</span> <span class="category-count">25</span></div>
+                            <div class="category-item"><span>Body building</span> <span class="category-count">36</span>
+                            </div>
+                            <div class="category-item"><span>Nutrition</span> <span class="category-count">15</span>
+                            </div>
+                        </div>
+
+                        <!-- Latest Posts -->
+                        <div class="sidebar glass-effect">
+                            <h3 class="sidebar__title">LATEST POSTS</h3>
+                            <div class="post-item">
+                                <img src="assets/gallery-1.png" alt="Post" class="post-thumb">
+                                <div>
+                                    <h4 class="post-title">Best Morning Workout Routine for Maximum Energy</h4>
+                                    <p class="post-meta">Dec 07, 2025 • 3 Comments</p>
+                                </div>
+                            </div>
+                            <div class="post-item">
+                                <img src="assets/gallery-2.png" alt="Post" class="post-thumb">
+                                <div>
+                                    <h4 class="post-title">Nutrition Guide for Building Lean Muscle Mass</h4>
+                                    <p class="post-meta">Dec 06, 2025</p>
+                                </div>
+                            </div>
+                            <div class="post-item">
+                                <img src="assets/class-1.png" alt="Post" class="post-thumb">
+                                <div>
+                                    <h4 class="post-title">Complete Guide to Strength Training Basics</h4>
+                                    <p class="post-meta">Dec 05, 2025</p>
+                                </div>
+                            </div>
+                            <div class="post-item">
+                                <img src="assets/class-2.png" alt="Post" class="post-thumb">
+                                <div>
+                                    <h4 class="post-title">High Intensity Interval Training for Fat Loss</h4>
+                                    <p class="post-meta">Dec 04, 2025</p>
+                                </div>
+                            </div>
+                            <div class="post-item">
+                                <img src="assets/class-3.png" alt="Post" class="post-thumb">
+                                <div>
+                                    <h4 class="post-title">Recovery Techniques Every Athlete Should Know</h4>
+                                    <p class="post-meta">Dec 03, 2025</p>
+                                </div>
+                            </div>
+                            <a href="blog.html" class="btn btn-outline" style="width: 100%; margin-top: 1rem;">Read All
+                                Articles</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Why Choose Us -->
+        <section class="section" style="background-color: var(--container-color);">
+            <div class="container">
+                <span class="section__subtitle">WHY CHOOSE US</span>
+                <h2 class="section__title">THE GROWW FITZONE ADVANTAGE</h2>
+
+                <div class="grid" style="grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 2rem;">
+                    <div class="advantage-card spotlight-card" data-aos="fade-up">
+                        <i class="ri-user-star-line"></i>
+                        <h3>Expert Trainers</h3>
+                        <p style="color: var(--text-color); margin: 1rem 0;">Certified professionals with years of
+                            experience guiding you to success</p>
+                        <a href="#" class="btn btn-outline">Start Training</a>
+                    </div>
+                    <div class="advantage-card spotlight-card" data-aos="fade-up" data-aos-delay="100">
+                        <i class="ri-settings-3-line"></i>
+                        <h3>Modern Equipment</h3>
+                        <p style="color: var(--text-color); margin: 1rem 0;">State-of-the-art facilities with latest
+                            fitness technology</p>
+                        <a href="#" class="btn btn-outline">Start Workout</a>
+                    </div>
+                    <div class="advantage-card spotlight-card" data-aos="fade-up" data-aos-delay="200">
+                        <i class="ri-time-line"></i>
+                        <h3>Flexible Hours</h3>
+                        <p style="color: var(--text-color); margin: 1rem 0;">24/7 access to fit your busy lifestyle and
+                            schedule</p>
+                        <a href="#" class="btn btn-outline">Start Now</a>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Transformations -->
+        <section class="section">
+            <div class="container">
+                <span class="section__subtitle">TRANSFORMATIONS</span>
+                <h2 class="section__title">SUCCESS STORIES</h2>
+
+                <div class="grid" style="grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 2rem;">
+                    <div class="transform-card" data-aos="fade-up">
+                        <img src="assets/class-3.png" alt="Yoga Transformation">
+                        <div class="transform-content">
+                            <span class="transform-badge">Yoga Transformation</span>
+                            <h3>John Smith</h3>
+                            <p style="color: var(--primary-color); font-weight: 600; margin-bottom: 0.5rem;">Lost 30kg
+                                in 6 months</p>
+                            <p style="color: var(--text-color); font-style: italic; margin-bottom: 1rem;">"Groww FitZone
+                                changed my life! The trainers are amazing and supportive."</p>
+                            <a href="#" class="btn btn-outline" style="width: 100%;">Start Your Transformation</a>
+                        </div>
+                    </div>
+                    <div class="transform-card" data-aos="fade-up" data-aos-delay="100">
+                        <img src="assets/gallery-1.png" alt="Weight Loss">
+                        <div class="transform-content">
+                            <span class="transform-badge">Weight Loss Success</span>
+                            <h3>Sarah Johnson</h3>
+                            <p style="color: var(--primary-color); font-weight: 600; margin-bottom: 0.5rem;">Built
+                                muscle & confidence</p>
+                            <p style="color: var(--text-color); font-style: italic; margin-bottom: 1rem;">"Best decision
+                                ever! I feel stronger and healthier than ever before."</p>
+                            <a href="#" class="btn btn-outline" style="width: 100%;">Start Your Journey</a>
+                        </div>
+                    </div>
+                    <div class="transform-card" data-aos="fade-up" data-aos-delay="200">
+                        <img src="assets/gallery-2.png" alt="Muscle Building">
+                        <div class="transform-content">
+                            <span class="transform-badge">Muscle Building Success</span>
+                            <h3>Mike Williams</h3>
+                            <p style="color: var(--primary-color); font-weight: 600; margin-bottom: 0.5rem;">Marathon
+                                ready in 8 weeks</p>
+                            <p style="color: var(--text-color); font-style: italic; margin-bottom: 1rem;">"The
+                                structured programs helped me achieve my marathon dreams!"</p>
+                            <a href="#" class="btn btn-outline" style="width: 100%;">Start Training</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Weekly Schedule -->
+        <section class="section" style="background-color: var(--container-color);">
+            <div class="container">
+                <span class="section__subtitle">FIND YOUR TIME</span>
+                <h2 class="section__title">WEEKLY SCHEDULE</h2>
+
+                <!-- Filter Tabs -->
+                <div class="filter-tabs">
+                    <span class="filter-tab active">All event</span>
+                    <span class="filter-tab">Fitness tips</span>
+                    <span class="filter-tab">Motivation</span>
+                    <span class="filter-tab">Workout</span>
+                </div>
+
+                <div style="overflow-x: auto;">
+                    <table class="schedule-table">
+                        <thead>
+                            <tr>
+                                <th></th>
+                                <th>Monday</th>
+                                <th>Tuesday</th>
+                                <th>Wednesday</th>
+                                <th>Thursday</th>
+                                <th>Friday</th>
+                                <th>Saturday</th>
+                                <th>Sunday</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td>6:00am - 8:00am</td>
+                                <td>
+                                    <div class="schedule-cell">
+                                        <div class="schedule-class">WEIGHT LOSS</div>
+                                        <div class="schedule-trainer">RLefew D. Loee</div>
+                                    </div>
+                                </td>
+                                <td></td>
+                                <td>
+                                    <div class="schedule-cell">
+                                        <div class="schedule-class">CARDIO</div>
+                                        <div class="schedule-trainer">RLefew D. Loee</div>
+                                    </div>
+                                </td>
+                                <td>
+                                    <div class="schedule-cell">
+                                        <div class="schedule-class">YOGA</div>
+                                        <div class="schedule-trainer">Keaf Shen</div>
+                                    </div>
+                                </td>
+                                <td>
+                                    <div class="schedule-cell">
+                                        <div class="schedule-class">FITNESS</div>
+                                        <div class="schedule-trainer">Kimberly Stone</div>
+                                    </div>
+                                </td>
+                                <td>
+                                    <div class="schedule-cell">
+                                        <div class="schedule-class">BOXING</div>
+                                        <div class="schedule-trainer">Rachel Adam</div>
+                                    </div>
+                                </td>
+                                <td>
+                                    <div class="schedule-cell">
+                                        <div class="schedule-class">BODY BUILDING</div>
+                                        <div class="schedule-trainer">Robert Cage</div>
+                                    </div>
+                                </td>
+                            </tr>
+                            <tr>
+                                <td>10:00am - 12:00pm</td>
+                                <td></td>
+                                <td>
+                                    <div class="schedule-cell">
+                                        <div class="schedule-class">FITNESS</div>
+                                        <div class="schedule-trainer">Kimberly Stone</div>
+                                    </div>
+                                </td>
+                                <td>
+                                    <div class="schedule-cell">
+                                        <div class="schedule-class">WEIGHT LOSS</div>
+                                        <div class="schedule-trainer">RLefew D. Loee</div>
+                                    </div>
+                                </td>
+                                <td>
+                                    <div class="schedule-cell">
+                                        <div class="schedule-class">CARDIO</div>
+                                        <div class="schedule-trainer">RLefew D. Loee</div>
+                                    </div>
+                                </td>
+                                <td>
+                                    <div class="schedule-cell">
+                                        <div class="schedule-class">BODY BUILDING</div>
+                                        <div class="schedule-trainer">Robert Cage</div>
+                                    </div>
+                                </td>
+                                <td>
+                                    <div class="schedule-cell">
+                                        <div class="schedule-class">KARATE</div>
+                                        <div class="schedule-trainer">Donald Grey</div>
+                                    </div>
+                                </td>
+                                <td></td>
+                            </tr>
+                            <tr>
+                                <td>5:00pm - 7:00pm</td>
+                                <td>
+                                    <div class="schedule-cell">
+                                        <div class="schedule-class">BOXING</div>
+                                        <div class="schedule-trainer">Rachel Adam</div>
+                                    </div>
+                                </td>
+                                <td>
+                                    <div class="schedule-cell">
+                                        <div class="schedule-class">KARATE</div>
+                                        <div class="schedule-trainer">Donald Grey</div>
+                                    </div>
+                                </td>
+                                <td>
+                                    <div class="schedule-cell">
+                                        <div class="schedule-class">BODY BUILDING</div>
+                                        <div class="schedule-trainer">Robert Cage</div>
+                                    </div>
+                                </td>
+                                <td>
+                                    <div class="schedule-cell">
+                                        <div class="schedule-class">YOGA</div>
+                                        <div class="schedule-trainer">Keaf Shen</div>
+                                    </div>
+                                </td>
+                                <td>
+                                    <div class="schedule-cell">
+                                        <div class="schedule-class">CARDIO</div>
+                                        <div class="schedule-trainer">RLefew D. Loee</div>
+                                    </div>
+                                </td>
+                                <td>
+                                    <div class="schedule-cell">
+                                        <div class="schedule-class">FITNESS</div>
+                                        <div class="schedule-trainer">Kimberly Stone</div>
+                                    </div>
+                                </td>
+                                <td></td>
+                            </tr>
+                            <tr>
+                                <td>7:00pm - 9:00pm</td>
+                                <td>
+                                    <div class="schedule-cell">
+                                        <div class="schedule-class">CARDIO</div>
+                                        <div class="schedule-trainer">RLefew D. Loee</div>
+                                    </div>
+                                </td>
+                                <td>
+                                    <div class="schedule-cell">
+                                        <div class="schedule-class">BOXING</div>
+                                        <div class="schedule-trainer">Rachel Adam</div>
+                                    </div>
+                                </td>
+                                <td>
+                                    <div class="schedule-cell">
+                                        <div class="schedule-class">YOGA</div>
+                                        <div class="schedule-trainer">Keaf Shen</div>
+                                    </div>
+                                </td>
+                                <td>
+                                    <div class="schedule-cell">
+                                        <div class="schedule-class">KARATE</div>
+                                        <div class="schedule-trainer">Donald Grey</div>
+                                    </div>
+                                </td>
+                                <td>
+                                    <div class="schedule-cell">
+                                        <div class="schedule-class">BOXING</div>
+                                        <div class="schedule-trainer">Rachel Adam</div>
+                                    </div>
+                                </td>
+                                <td>
+                                    <div class="schedule-cell">
+                                        <div class="schedule-class">WEIGHT LOSS</div>
+                                        <div class="schedule-trainer">RLefew D. Loee</div>
+                                    </div>
+                                </td>
+                                <td></td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- Newsletter Section -->
+    <section class="newsletter">
+        <div class="container newsletter__container">
+            <div class="newsletter__data">
+                <h2 class="newsletter__title">STAY UPDATED!</h2>
+                <p class="newsletter__desc">Subscribe to our newsletter for fitness tips, offers & updates</p>
+            </div>
+            <form class="newsletter__form">
+                <input type="email" placeholder="Enter your email" class="newsletter__input">
+                <button type="submit" class="btn newsletter__btn">Subscribe <i class="ri-send-plane-fill"></i></button>
+            </form>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container footer__container grid">
+            <div class="footer__brand">
+                <a href="#" class="footer__logo"><i class="ri-fire-fill"></i> Groww <span>FitZone</span></a>
+                <p class="footer__description">Transform your body and mind with our expert guidance. Join our fitness
+                    community today!</p>
+                <div class="footer__contact">
+                    <div><i class="ri-phone-fill"></i> +91 98765 43210</div>
+                    <div><i class="ri-mail-fill"></i> info@growwfitzone.com</div>
+                    <div><i class="ri-map-pin-fill"></i> 123 Fitness Street, India</div>
+                </div>
+            </div>
+            <div class="footer__links-group">
+                <h3 class="footer__title">QUICK LINKS</h3>
+                <ul class="footer__links">
+                    <li><a href="index.html"><i class="ri-arrow-right-s-line"></i> Home</a></li>
+                    <li><a href="about.html"><i class="ri-arrow-right-s-line"></i> About Us</a></li>
+                    <li><a href="classes.html"><i class="ri-arrow-right-s-line"></i> Classes</a></li>
+                    <li><a href="pricing.html"><i class="ri-arrow-right-s-line"></i> Pricing</a></li>
+                    <li><a href="blog.html"><i class="ri-arrow-right-s-line"></i> Blog</a></li>
+                </ul>
+            </div>
+            <div class="footer__links-group">
+                <h3 class="footer__title">SUPPORT</h3>
+                <ul class="footer__links">
+                    <li><a href="faq.html"><i class="ri-arrow-right-s-line"></i> FAQ</a></li>
+                    <li><a href="contact.html"><i class="ri-arrow-right-s-line"></i> Contact Us</a></li>
+                    <li><a href="#"><i class="ri-arrow-right-s-line"></i> Register</a></li>
+                    <li><a href="#"><i class="ri-arrow-right-s-line"></i> Login</a></li>
+                </ul>
+            </div>
+            <div class="footer__hours">
+                <h3 class="footer__title">OPENING HOURS</h3>
+                <ul class="footer__links">
+                    <li class="hours__item"><span>Monday - Friday:</span> <strong>6AM - 10PM</strong></li>
+                    <li class="hours__item"><span>Saturday:</span> <strong>7AM - 9PM</strong></li>
+                    <li class="hours__item"><span>Sunday:</span> <strong>8AM - 6PM</strong></li>
+                </ul>
+                <h3 class="footer__title" style="margin-top: 1.5rem;">FOLLOW US</h3>
+                <div class="footer__social">
+                    <a href="#"><i class="ri-facebook-fill"></i></a>
+                    <a href="#"><i class="ri-instagram-fill"></i></a>
+                    <a href="#"><i class="ri-twitter-fill"></i></a>
+                    <a href="#"><i class="ri-youtube-fill"></i></a>
+                </div>
+            </div>
+        </div>
+        <div class="footer__copy">
+            <span>© 2025 Groww FitZone. All Rights Reserved. Made with <i class="ri-heart-fill"
+                    style="color: var(--primary-color);"></i> in India</span>
+            <div class="footer__copy-links">
+                <a href="#">Privacy Policy</a>
+                <a href="#">Terms & Conditions</a>
+                <a href="#">Sitemap</a>
+            </div>
+        </div>
+    </footer>
+
+    <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+    <script src="js/main.js"></script>
+</body>
+
+</html>

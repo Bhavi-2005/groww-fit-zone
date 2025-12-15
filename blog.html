@@ -1,0 +1,523 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Blog - Groww FitZone</title>
+    <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/remixicon@3.5.0/fonts/remixicon.css" rel="stylesheet">
+    <link rel="stylesheet" href="css/style.css">
+    <style>
+        .page-hero {
+            background-image: url('assets/class-1.png');
+        }
+
+        /* Blog Card */
+        .blog-card {
+            display: grid;
+            grid-template-columns: 300px 1fr;
+            gap: 2rem;
+            background: var(--container-color);
+            border-radius: var(--radius);
+            overflow: hidden;
+            margin-bottom: 2rem;
+        }
+
+        .blog-card img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            min-height: 250px;
+        }
+
+        .blog-content {
+            padding: 2rem 2rem 2rem 0;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+        }
+
+        .blog-title {
+            font-size: 1.5rem;
+            margin-bottom: 0.75rem;
+            line-height: 1.3;
+        }
+
+        .blog-meta {
+            display: flex;
+            gap: 1rem;
+            color: var(--text-color);
+            font-size: 0.9rem;
+            margin-bottom: 1rem;
+            flex-wrap: wrap;
+        }
+
+        .blog-meta span {
+            display: flex;
+            align-items: center;
+            gap: 0.25rem;
+        }
+
+        .blog-meta a {
+            color: var(--primary-color);
+        }
+
+        .blog-excerpt {
+            color: var(--text-color);
+            line-height: 1.7;
+            margin-bottom: 1.5rem;
+        }
+
+        .view-btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            background: var(--primary-color);
+            color: #fff;
+            padding: 0.75rem 2rem;
+            border-radius: 5px;
+            font-weight: 600;
+            transition: 0.3s;
+            justify-content: center;
+        }
+
+        .view-btn:hover {
+            background: #e55a2d;
+        }
+
+        /* Sidebar */
+        .sidebar {
+            background: var(--container-color);
+            padding: 1.5rem;
+            border-radius: var(--radius);
+            margin-bottom: 2rem;
+        }
+
+        .sidebar__title {
+            font-size: 1.1rem;
+            font-weight: 700;
+            margin-bottom: 1.5rem;
+            padding-bottom: 0.75rem;
+            border-bottom: 2px solid var(--primary-color);
+        }
+
+        .category-item {
+            display: flex;
+            justify-content: space-between;
+            padding: 0.75rem 0;
+            border-bottom: 1px solid var(--border-color);
+            cursor: pointer;
+            transition: 0.3s;
+        }
+
+        .category-item:last-child {
+            border-bottom: none;
+        }
+
+        .category-item:hover {
+            color: var(--primary-color);
+        }
+
+        .category-count {
+            color: var(--primary-color);
+            font-weight: 600;
+        }
+
+        /* Tags */
+        .tags-container {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.5rem;
+        }
+
+        .tag {
+            padding: 0.5rem 1rem;
+            background: rgba(255, 106, 61, 0.1);
+            border: 1px solid var(--border-color);
+            border-radius: 5px;
+            font-size: 0.85rem;
+            cursor: pointer;
+            transition: 0.3s;
+        }
+
+        .tag:hover {
+            background: var(--primary-color);
+            color: #fff;
+            border-color: var(--primary-color);
+        }
+
+        /* Featured Post */
+        .featured-post {
+            position: relative;
+            border-radius: var(--radius);
+            overflow: hidden;
+            margin-bottom: 1.5rem;
+        }
+
+        .featured-post img {
+            width: 100%;
+            height: 200px;
+            object-fit: cover;
+        }
+
+        .featured-overlay {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            padding: 1.5rem;
+            background: linear-gradient(transparent, rgba(0, 0, 0, 0.9));
+            color: #fff;
+        }
+
+        .featured-overlay h4 {
+            font-size: 1rem;
+            margin-bottom: 0.5rem;
+        }
+
+        .featured-overlay .post-date {
+            font-size: 0.8rem;
+            opacity: 0.8;
+        }
+
+        .featured-view {
+            display: inline-block;
+            background: var(--primary-color);
+            color: #fff;
+            padding: 0.25rem 0.75rem;
+            border-radius: 4px;
+            font-size: 0.75rem;
+            margin-top: 0.5rem;
+        }
+
+        /* Recent Posts List */
+        .recent-post {
+            display: flex;
+            gap: 1rem;
+            padding: 1rem 0;
+            border-bottom: 1px solid var(--border-color);
+        }
+
+        .recent-post:last-child {
+            border-bottom: none;
+        }
+
+        .recent-post img {
+            width: 70px;
+            height: 55px;
+            object-fit: cover;
+            border-radius: 6px;
+        }
+
+        .recent-post-title {
+            font-size: 0.9rem;
+            font-weight: 600;
+            margin-bottom: 0.25rem;
+            line-height: 1.3;
+        }
+
+        .recent-post-date {
+            font-size: 0.8rem;
+            color: var(--text-color);
+        }
+
+        .recent-view {
+            display: inline-block;
+            background: var(--primary-color);
+            color: #fff;
+            padding: 0.15rem 0.5rem;
+            border-radius: 3px;
+            font-size: 0.7rem;
+            margin-top: 0.25rem;
+        }
+
+        @media (max-width: 768px) {
+            .blog-card {
+                grid-template-columns: 1fr;
+            }
+
+            .blog-card img {
+                height: 200px;
+            }
+
+            .blog-content {
+                padding: 1.5rem;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- Header -->
+    <header class="header" id="header">
+        <nav class="nav container">
+            <a href="index.html" class="nav__logo"><i class="ri-fire-fill"></i> Groww <span>FitZone</span></a>
+            <div class="nav__menu" id="nav-menu">
+                <ul class="nav__list">
+                    <li class="nav__item"><a href="index.html" class="nav__link">Home</a></li>
+                    <li class="nav__item"><a href="about.html" class="nav__link">About Us</a></li>
+                    <li class="nav__item"><a href="pricing.html" class="nav__link">Pricing</a></li>
+                    <li class="nav__item"><a href="classes.html" class="nav__link">Classes</a></li>
+                    <li class="nav__item"><a href="blog.html" class="nav__link active-link">Blog</a></li>
+                    <li class="nav__item"><a href="faq.html" class="nav__link">FAQ</a></li>
+                    <li class="nav__item"><a href="contact.html" class="nav__link">Contact Us</a></li>
+                </ul>
+                <div class="nav__close" id="nav-close"><i class="ri-close-line"></i></div>
+            </div>
+            <div class="nav__btns">
+                <i class="ri-moon-line change-theme" id="theme-button"></i>
+                <a href="login.html" class="btn">Login</a>
+                <div class="nav__toggle" id="nav-toggle"><i class="ri-menu-line"></i></div>
+            </div>
+        </nav>
+    </header>
+
+    <main class="main">
+        <!-- Page Hero -->
+        <section class="page-hero">
+            <div class="container">
+                <h1 class="section__title" style="margin-bottom: 0;">BLOG</h1>
+                <div class="breadcrumb">
+                    <a href="index.html">Home</a> / <span>Blog</span>
+                </div>
+            </div>
+        </section>
+
+        <!-- Blog Section -->
+        <section class="section">
+            <div class="container">
+                <div class="grid" style="grid-template-columns: 2fr 1fr; gap: 3rem;">
+                    <!-- Blog Posts -->
+                    <div>
+                        <!-- Post 1 -->
+                        <article class="blog-card glass-effect" data-aos="fade-up">
+                            <img src="assets/gallery-1.png" alt="Nutrition Essentials">
+                            <div class="blog-content">
+                                <h2 class="blog-title">Nutrition Essentials: Fueling Your Body for Peak Performance</h2>
+                                <div class="blog-meta">
+                                    <span>by <a href="#">Admin</a></span>
+                                    <span>|</span>
+                                    <span>Dec 05, 2025</span>
+                                    <span>|</span>
+                                    <span>25 Comments</span>
+                                </div>
+                                <p class="blog-excerpt">Master the fundamentals of sports nutrition and discover the
+                                    best foods to maximize your workout results.</p>
+                                <a href="#" class="view-btn"><i class="ri-eye-line"></i> View Article</a>
+                            </div>
+                        </article>
+
+                        <!-- Post 2 -->
+                        <article class="blog-card glass-effect" data-aos="fade-up">
+                            <img src="assets/gallery-2.png" alt="Workout Plan">
+                            <div class="blog-content">
+                                <h2 class="blog-title">7-Day Full Body Workout Plan for Complete Transformation</h2>
+                                <div class="blog-meta">
+                                    <span>by <a href="#">Admin</a></span>
+                                    <span>|</span>
+                                    <span>Dec 04, 2025</span>
+                                    <span>|</span>
+                                    <span>30 Comments</span>
+                                </div>
+                                <p class="blog-excerpt">Get a comprehensive weekly workout routine designed to target
+                                    all major muscle groups for balanced development.</p>
+                                <a href="#" class="view-btn"><i class="ri-eye-line"></i> View Article</a>
+                            </div>
+                        </article>
+
+                        <!-- Post 3 -->
+                        <article class="blog-card glass-effect" data-aos="fade-up">
+                            <img src="assets/class-1.png" alt="Cardio Workouts">
+                            <div class="blog-content">
+                                <h2 class="blog-title">The Best Cardio Workouts for Maximum Fat Burn and Endurance</h2>
+                                <div class="blog-meta">
+                                    <span>by <a href="#">Admin</a></span>
+                                    <span>|</span>
+                                    <span>Dec 07, 2025</span>
+                                    <span>|</span>
+                                    <span>20 Comments</span>
+                                </div>
+                                <p class="blog-excerpt">Discover the most effective cardio exercises to boost your
+                                    metabolism and build incredible endurance for optimal fitness results.</p>
+                                <a href="#" class="view-btn"><i class="ri-eye-line"></i> View Article</a>
+                            </div>
+                        </article>
+
+                        <!-- Post 4 -->
+                        <article class="blog-card glass-effect" data-aos="fade-up">
+                            <img src="assets/class-2.png" alt="Strength Training">
+                            <div class="blog-content">
+                                <h2 class="blog-title">Ultimate Guide to Building Strength and Muscle Mass Effectively
+                                </h2>
+                                <div class="blog-meta">
+                                    <span>by <a href="#">Admin</a></span>
+                                    <span>|</span>
+                                    <span>Dec 06, 2025</span>
+                                    <span>|</span>
+                                    <span>15 Comments</span>
+                                </div>
+                                <p class="blog-excerpt">Learn proven techniques and strategies for building lean muscle
+                                    mass and increasing your overall body strength.</p>
+                                <a href="#" class="view-btn"><i class="ri-eye-line"></i> View Article</a>
+                            </div>
+                        </article>
+                    </div>
+
+                    <!-- Sidebar -->
+                    <div>
+                        <!-- Categories -->
+                        <div class="sidebar glass-effect">
+                            <h3 class="sidebar__title">CATEGORIES</h3>
+                            <div class="category-item"><span>Yoga</span> <span class="category-count">12</span></div>
+                            <div class="category-item"><span>Running</span> <span class="category-count">32</span></div>
+                            <div class="category-item"><span>Weightloss</span> <span class="category-count">86</span>
+                            </div>
+                            <div class="category-item"><span>Cardio</span> <span class="category-count">25</span></div>
+                            <div class="category-item"><span>Body building</span> <span class="category-count">36</span>
+                            </div>
+                            <div class="category-item"><span>Nutrition</span> <span class="category-count">15</span>
+                            </div>
+                        </div>
+
+                        <!-- Popular Tags -->
+                        <div class="sidebar glass-effect">
+                            <h3 class="sidebar__title">POPULAR TAGS</h3>
+                            <div class="tags-container">
+                                <span class="tag">Gyming</span>
+                                <span class="tag">Body building</span>
+                                <span class="tag">Yoga</span>
+                                <span class="tag">Weightloss</span>
+                                <span class="tag">Professional</span>
+                                <span class="tag">Stretching</span>
+                                <span class="tag">Cardio</span>
+                                <span class="tag">Karate</span>
+                            </div>
+                        </div>
+
+                        <!-- Feature Posts -->
+                        <div class="sidebar glass-effect">
+                            <h3 class="sidebar__title">FEATURE POSTS</h3>
+
+                            <!-- Featured Main -->
+                            <div class="featured-post">
+                                <img src="assets/class-3.png" alt="Featured Post">
+                                <div class="featured-overlay">
+                                    <h4>Top 10 Gym Equipment Every Fitness Enthusiast Needs</h4>
+                                    <p class="post-date">Dec 07, 2025 • 3 Comments</p>
+                                    <a href="#" class="featured-view"><i class="ri-eye-line"></i> View</a>
+                                </div>
+                            </div>
+
+                            <!-- Recent Posts List -->
+                            <div class="recent-post">
+                                <img src="assets/gallery-1.png" alt="Post">
+                                <div>
+                                    <h4 class="recent-post-title">How to Choose the Right Personal Trainer</h4>
+                                    <p class="recent-post-date">Dec 06, 2025</p>
+                                    <a href="#" class="recent-view"><i class="ri-eye-line"></i> View</a>
+                                </div>
+                            </div>
+                            <div class="recent-post">
+                                <img src="assets/gallery-2.png" alt="Post">
+                                <div>
+                                    <h4 class="recent-post-title">Building Core Strength: Essential Exercises</h4>
+                                    <p class="recent-post-date">Dec 05, 2025</p>
+                                    <a href="#" class="recent-view"><i class="ri-eye-line"></i> View</a>
+                                </div>
+                            </div>
+                            <div class="recent-post">
+                                <img src="assets/class-1.png" alt="Post">
+                                <div>
+                                    <h4 class="recent-post-title">Cardio vs Strength Training: What's Best?</h4>
+                                    <p class="recent-post-date">Dec 04, 2025</p>
+                                    <a href="#" class="recent-view"><i class="ri-eye-line"></i> View</a>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- Newsletter Section -->
+    <section class="newsletter">
+        <div class="container newsletter__container">
+            <div class="newsletter__data">
+                <h2 class="newsletter__title">STAY UPDATED!</h2>
+                <p class="newsletter__desc">Subscribe to our newsletter for fitness tips, offers & updates</p>
+            </div>
+            <form class="newsletter__form">
+                <input type="email" placeholder="Enter your email" class="newsletter__input">
+                <button type="submit" class="btn newsletter__btn">Subscribe <i class="ri-send-plane-fill"></i></button>
+            </form>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container footer__container grid">
+            <div class="footer__brand">
+                <a href="#" class="footer__logo"><i class="ri-fire-fill"></i> Groww <span>FitZone</span></a>
+                <p class="footer__description">Transform your body and mind with our expert guidance. Join our fitness
+                    community today!</p>
+                <div class="footer__contact">
+                    <div><i class="ri-phone-fill"></i> +91 98765 43210</div>
+                    <div><i class="ri-mail-fill"></i> info@growwfitzone.com</div>
+                    <div><i class="ri-map-pin-fill"></i> 123 Fitness Street, India</div>
+                </div>
+            </div>
+            <div class="footer__links-group">
+                <h3 class="footer__title">QUICK LINKS</h3>
+                <ul class="footer__links">
+                    <li><a href="index.html"><i class="ri-arrow-right-s-line"></i> Home</a></li>
+                    <li><a href="about.html"><i class="ri-arrow-right-s-line"></i> About Us</a></li>
+                    <li><a href="classes.html"><i class="ri-arrow-right-s-line"></i> Classes</a></li>
+                    <li><a href="pricing.html"><i class="ri-arrow-right-s-line"></i> Pricing</a></li>
+                    <li><a href="blog.html"><i class="ri-arrow-right-s-line"></i> Blog</a></li>
+                </ul>
+            </div>
+            <div class="footer__links-group">
+                <h3 class="footer__title">SUPPORT</h3>
+                <ul class="footer__links">
+                    <li><a href="faq.html"><i class="ri-arrow-right-s-line"></i> FAQ</a></li>
+                    <li><a href="contact.html"><i class="ri-arrow-right-s-line"></i> Contact Us</a></li>
+                    <li><a href="#"><i class="ri-arrow-right-s-line"></i> Register</a></li>
+                    <li><a href="#"><i class="ri-arrow-right-s-line"></i> Login</a></li>
+                </ul>
+            </div>
+            <div class="footer__hours">
+                <h3 class="footer__title">OPENING HOURS</h3>
+                <ul class="footer__links">
+                    <li class="hours__item"><span>Monday - Friday:</span> <strong>6AM - 10PM</strong></li>
+                    <li class="hours__item"><span>Saturday:</span> <strong>7AM - 9PM</strong></li>
+                    <li class="hours__item"><span>Sunday:</span> <strong>8AM - 6PM</strong></li>
+                </ul>
+                <h3 class="footer__title" style="margin-top: 1.5rem;">FOLLOW US</h3>
+                <div class="footer__social">
+                    <a href="#"><i class="ri-facebook-fill"></i></a>
+                    <a href="#"><i class="ri-instagram-fill"></i></a>
+                    <a href="#"><i class="ri-twitter-fill"></i></a>
+                    <a href="#"><i class="ri-youtube-fill"></i></a>
+                </div>
+            </div>
+        </div>
+        <div class="footer__copy">
+            <span>© 2025 Groww FitZone. All Rights Reserved. Made with <i class="ri-heart-fill"
+                    style="color: var(--primary-color);"></i> in India</span>
+            <div class="footer__copy-links">
+                <a href="#">Privacy Policy</a>
+                <a href="#">Terms & Conditions</a>
+                <a href="#">Sitemap</a>
+            </div>
+        </div>
+    </footer>
+
+    <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+    <script src="js/main.js"></script>
+</body>
+
+</html>
